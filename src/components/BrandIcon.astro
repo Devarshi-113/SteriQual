@@ -1,0 +1,22 @@
+---
+import whatsappRaw from 'bootstrap-icons/icons/whatsapp.svg?raw';
+import linkedinRaw from 'bootstrap-icons/icons/linkedin.svg?raw';
+
+interface Props {
+  name: 'whatsapp' | 'linkedin';
+  class?: string;
+}
+
+const { name, class: className = 'w-5 h-5' } = Astro.props;
+
+const icons = {
+  whatsapp: whatsappRaw,
+  linkedin: linkedinRaw,
+} as const;
+
+const svg = icons[name]
+  .replace(/width="16"\s*height="16"\s*/, '')
+  .replace(/class="[^"]*"/, `class="${className}" aria-hidden="true"`);
+---
+
+<Fragment set:html={svg} />
